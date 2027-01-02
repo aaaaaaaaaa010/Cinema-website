@@ -1,0 +1,250 @@
+﻿@model Cinema.Models.Movie
+
+<div class="container mt-4">
+
+    ```
+    <!-- Header -->
+    <div class="d-flex align-items-center mb-4">
+
+        <a href="/Movie/Index"
+           class="btn btn-outline-secondary me-3">
+            <i class="bi bi-arrow-left"></i>
+            Back
+        </a>
+
+        <h2 class="mb-0">
+            Update Movie: @Model.Name
+        </h2>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <form action="/Movie/Update"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+          @*       <!-- Movie Id -->
+                <input type="hidden"
+                       name="MovieId"
+                       value="@Model.MovieId" />
+
+                <th style="width:60px;">Id</th> *@
+
+                <!-- Movie Name -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Movie Name
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="Name"
+                           value="@Model.Name" />
+
+                </div>
+
+
+                <!-- Description -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Description
+                    </label>
+
+                    <textarea class="form-control"
+                              name="Description"
+                              rows="4">@Model.Description</textarea>
+
+                </div>
+
+
+                <!-- Price -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Price
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           class="form-control"
+                           name="Price"
+                           value="@Model.Price" />
+
+                </div>
+
+
+                <!-- Trailer -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Trailer URL
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           name="TrailerUrl"
+                           value="@Model.TrailerUrl" />
+
+                </div>
+
+
+                <div class="row">
+
+                    <!-- Start Date -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Start Date
+                        </label>
+
+                        <input type="datetime-local"
+                               class="form-control"
+                               name="StartDate"
+                               value="@Model.StartDate.ToString("yyyy-MM-ddTHH:mm")" />
+
+                    </div>
+
+
+                    <!-- End Date -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            End Date
+                        </label>
+
+                        <input type="datetime-local"
+                               class="form-control"
+                               name="EndDate"
+                               value="@Model.EndDate.ToString("yyyy-MM-ddTHH:mm")" />
+
+                    </div>
+
+                </div>
+
+
+                <!-- Movie Status -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Movie Status
+                    </label>
+
+                    <select class="form-select"
+                            name="MovieStatus">
+
+                        @foreach (var status in Enum.GetValues<Cinema.Models.MovieStatus>())
+                        {
+                            if (status == Model.MovieStatus)
+                            {
+                                <option value="@status" selected>
+                                    @status
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@status">
+                                    @status
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <!-- Category -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Category
+                    </label>
+
+                    <select class="form-select"
+                            name="CategoryId">
+
+                        @foreach (var category in
+                                                (IEnumerable<Cinema.Models.Category>)ViewData["AllCatgories"])
+                        {
+                            if (category.CategoryId == Model.CategoryId)
+                            {
+                                <option value="@category.CategoryId" selected>
+                                    @category.Name
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@category.CategoryId">
+                                    @category.Name
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <!-- Cinema -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Cinema
+                    </label>
+
+                    <select class="form-select"
+                            name="CinemaId">
+
+                        @foreach (var cinema in
+                                                (IEnumerable<Cinema.Models.Cinemaa>)ViewData["AllCinmas"])
+                        {
+                            if (cinema.CinemaId == Model.CinemaId)
+                            {
+                                <option value="@cinema.CinemaId" selected>
+                                    @cinema.Name
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@cinema.CinemaId">
+                                    @cinema.Name
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        <i class="bi bi-check-circle"></i>
+                        Update Movie
+                    </button>
+
+                    <a href="/Movie/Index"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    ```
+
+</div>

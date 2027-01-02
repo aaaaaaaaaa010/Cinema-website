@@ -1,0 +1,98 @@
+﻿@model Cinema.Models.Actor
+
+<div class="d-flex align-items-center mb-3">
+    <a href="/Cinema/Index" class="btn btn-outline-secondary me-3">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+
+    <h2 class="mb-0">Create a New Cinema</h2>
+</div>
+
+<form action="/Cinema/Create" method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label class="form-label">Cinema Name</label>
+        <input type="text"
+               class="form-control"
+               name="Name"
+               value="@Model?.FirstName"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cinema Description</label>
+        <textarea class="form-control"
+                  name="Description"
+                  rows="4"
+                  required>@Model?.Bio</textarea>
+    </div>
+
+
+
+    <div class="mb-3">
+        <label class="form-label">Cinema Price</label>
+        <input type="text"
+               class="form-control"
+               name="Address"
+               value="@Model?.News"
+               step="0.01"
+               min="0"
+               required>
+    </div>
+
+
+
+
+    <!-- Image -->
+    <div class="mb-3">
+        <label class="form-label">Cinema Image</label>
+
+        <input type="file"
+               id="CinemaImgUrl"
+               class="form-control"
+               name="Imageurl"
+               accept="image/*"
+               required>
+
+        <div class="mt-3">
+            <img id="imagePreview"
+                 src=""
+                 alt="Image Preview"
+                 style="display:none; max-width:250px; max-height:300px;"
+                 class="img-thumbnail">
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-save"></i> Save
+    </button>
+
+</form>
+
+
+<script>
+    document.getElementById('CinemaImgUrl').addEventListener('change', function (event) {
+
+        const file = event.target.files[0];
+        const preview = document.getElementById('imagePreview');
+
+        if (file) {
+
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+            };
+
+            reader.readAsDataURL(file);
+
+        } else {
+
+            preview.src = '';
+            preview.style.display = 'none';
+
+        }
+    });
+</script>
+

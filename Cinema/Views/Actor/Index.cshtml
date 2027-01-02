@@ -1,0 +1,75 @@
+﻿@model IEnumerable<Cinema.Models.Actor>
+
+
+<div class="container mt-4">
+
+    <div class="row align-items-center mb-3">
+        <div class="col-6">
+            <h2>All Actors</h2>
+        </div>
+
+        <div class="col-6 text-end">
+            <a href="/Actor/Create" class="btn btn-danger">
+                Create New Actor
+            </a>
+        </div>
+    </div>
+
+    <form action="/Actor/Index" method="get">
+        <div class="row mb-3">
+            <div class="col-4">
+                <input type="text" class="form-control" placeholder="Search..." name="search">
+            </div>
+            <div class="col-2">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th style="width:70px;">Id</th>
+                    <th>FirstName Name</th>
+                    <th>LastName</th>
+                    <th>Bio</th>
+                    <th>ProfilePicture</th>
+                    <th>News</th>
+
+
+
+                    <th style="width:180px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ActorId</td>
+                        <td>@item.FirstName</td>
+                        <td>@item.LastName</td>
+                        <td>@item.Bio</td>
+                        <td>@item.ProfilePicture</td>
+                        <td>@item.News</td>
+
+
+
+
+                        <td>
+                            <a href="/Actor/Update?id=@item.ActorId" class="btn btn-sm btn-success">
+                                Edit
+                            </a>
+
+                            <a href="/Actor/Delete?id=@item.ActorId" class="btn btn-sm btn-dark">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

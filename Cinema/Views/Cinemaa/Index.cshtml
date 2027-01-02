@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Cinema.Models.Cinemaa>
+
+<div class="container mt-4">
+
+    <div class="row align-items-center mb-3">
+        <div class="col-6">
+            <h2>All Categories</h2>
+        </div>
+
+        <div class="col-6 text-end">
+            <a href="/Cinema/Create" class="btn btn-danger">
+                Create New Cinema
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table_dark">
+            <tr>
+                <th style="width:100px;">Id</th>
+                <th>Cinema Name</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CinemaId</td>
+                        <td>@item.Name</td>
+                        <td>
+                            <a href="/Cinema/update?CinemaId=@item.CinemaId"
+                               class="btn btn-success">
+                                Edit
+                            </a>
+
+                            <a href="/Cinema/Delete?CinemaId=@item.CinemaId"
+                               class="btn btn-dark">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+</div>

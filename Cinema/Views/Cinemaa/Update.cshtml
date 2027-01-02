@@ -1,0 +1,23 @@
+﻿<div class="d-flex align-items-center mb-3">
+    <a href="/Cinema/Index" class="btn btn-outline-secondary me-3">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+
+    <h2 class="mb-0"> Update Cinema : @Model.Name</h2>
+</div>
+<div class="row">
+
+    <form action="/Cinema/Update" method="post">
+
+        <input type="hidden" name="Id" value="@Model.Id">
+        <div class="mb-3">
+            <label for="CinemaName" class="form-label"> Update Cinema </label>
+            <input type="text" class="form-control" Id="CinemaName" name="Name">
+        </div>
+
+    </form>
+</div>
+
+
+<button type="submit" class="btn btn-primary">Submit</button>
+s

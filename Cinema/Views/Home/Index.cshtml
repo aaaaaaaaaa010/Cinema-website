@@ -1,0 +1,115 @@
+﻿@model IEnumerable<Cinema.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-5">
+        Our Movies
+    </h1>
+
+    <div class="row g-4">
+
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var movie in Model)
+            {
+                <div class="col-md-6">
+
+                    <div class="card h-100 shadow-sm border">
+
+                        <!-- Card Header: Title -->
+                        <div class="card-header bg-light border-bottom">
+                            <h5 class="card-title mb-0 text-dark fw-bold">
+                                @movie.Name
+                            </h5>
+                        </div>
+
+                        <!-- Card Body: Horizontal layout for poster + details -->
+                        <div class="card-body p-0">
+                            <div class="row g-0 h-100">
+
+                                <!-- Poster Image Column -->
+                                <div class="col-5">
+                                    <img src="~/images/movies/@movie.ImgUrl"
+                                         class="img-fluid rounded-start w-100 h-100"
+                                         alt="@movie.Name"
+                                         style="height: 250px; object-fit: cover;" />
+                                </div>
+
+                                <!-- Details Column -->
+                                <div class="col-7 p-3 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <!-- Price Badge -->
+                                        <div class="mb-2">
+                                            <span class="text-secondary">Price: </span>
+                                            <span class="badge bg-secondary fs-6 fw-normal">@movie.Price.ToString("F2")</span>
+                                        </div>
+
+                                        <!-- Cinema -->
+                                        <p class="mb-1 text-muted small">
+                                            <strong>Cinema:</strong> @movie.Cinema?.Name
+                                        </p>
+
+                                        <!-- Start Date -->
+                                        <p class="mb-1 text-muted small">
+                                            <strong>Start Date:</strong> @movie.StartDate.ToString("M/d/yyyy h:mm:ss tt")
+                                        </p>
+
+                                        <!-- End Date -->
+                                        <p class="mb-2 text-muted small">
+                                            <strong>End Date:</strong> @movie.EndDate.ToString("M/d/yyyy h:mm:ss tt")
+                                        </p>
+
+                                        <!-- Category Link -->
+                                        <p class="mb-2 text-muted small">
+                                            <strong>Category:</strong>
+                                            <a href="#" class="text-decoration-none">@movie.Category?.Name</a>
+                                        </p>
+
+                                        <!-- Status Badge -->
+                                        <div class="mb-2">
+                                            <span class="badge bg-primary">Available</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Buttons -->
+                                    <div class="d-flex justify-content-end gap-2 mt-2">
+                                        <a asp-controller="Home"
+                                           asp-action="Details"
+                                           asp-route-MovieId="@movie.MovieId"
+                                           class="btn btn-outline-secondary btn-sm px-3">
+                                            More Details
+                                        </a>
+                                        <a asp-controller="Orders"
+                                           asp-action="BookTicket"
+                                           asp-route-id="@movie.MovieId"
+                                           class="btn btn-success btn-sm px-3">
+                                            Book Ticket
+                                        </a>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <h3 class="text-muted">
+                    No movies available.
+                </h3>
+            </div>
+        }
+
+    </div>
+
+</div>

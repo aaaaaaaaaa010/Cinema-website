@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Cinema.Models.Category>
+
+<div class="container mt-4">
+
+    <div class="row align-items-center mb-3">
+        <div class="col-6">
+            <h2>All Categories</h2>
+        </div>
+
+        <div class="col-6 text-end">
+            <a href="/Category/Create" class="btn btn-danger">
+                Create New Category
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table_dark">
+            <tr>
+                <th style="width:100px;">Id</th>
+                <th>Category Name</th>
+                <th style="width:220px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null)
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.CategoryId</td>
+                        <td>@item.Name</td>
+                        <td>
+                            <a href="/Category/update?CategoryId=@item.CategoryId"
+                               class="btn btn-success">
+                                Edit
+                            </a>
+
+                            <a href="/Category/Delete?CategoryId=@item.CategoryId"
+                               class="btn btn-dark">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+</div>
